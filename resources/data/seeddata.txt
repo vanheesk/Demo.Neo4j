@@ -1,0 +1,35 @@
+CREATE (InnovationDay20220909:Event {title:'Innovation Day September 2022', type:'InnovationDay', date:'2022-09-09'})
+CREATE (XpiritTalk20220920:Event {title:'Xpirit Talk September 20, 2022', type:'XpiritTalk', date:'2022-09-20'})
+
+CREATE (EventSurvey:Survey {title:'Generic Survey', description:'Generic survey on an event', createdOn:'2022-01-01'})
+	CREATE (EventSurveyV1:Version {versionNumber:'v1', status:'Released'})
+	CREATE 
+		(EventSurveyV1)-[:AVAILABLE_IN {released:'2022-01-01'}]->(EventSurvey)
+
+		CREATE (Rating:Question {title:'Rating', description:'How would you rate this event?'})
+		CREATE 
+			(Rating)-[:USED_IN {isDisabled:'false', order:1}]->(EventSurveyV1)
+
+
+
+CREATE (InnovationDaySurvey:Survey {title:'Innovation Day Survey', createdOn:'2022-01-01'})
+	CREATE (InnovationDaySurveyVersionV1:Version {versionNumber:'v1', status:'Archived'})
+	CREATE (InnovationDaySurveyVersionV2:Version {versionNumber:'v2', status:'Released'})
+	CREATE (InnovationDaySurveyVersionV1)-[:AVAILABLE_IN {released:'2022-01-01'}]->(InnovationDaySurvey)
+	CREATE (InnovationDaySurveyVersionV2)-[:AVAILABLE_IN {released:'2022-05-01'}]->(InnovationDaySurvey)
+
+	CREATE (Topic:Question {title:'Topic', description:'What topic did you participate in?'})
+	CREATE (Swag:Question {title:'Swag', description:'Did you receive any swag?'})
+	CREATE 
+		(Rating)-[:USED_IN {isDisabled:'false', order:1}]->(InnovationDaySurveyVersionV1),
+		(Rating)-[:USED_IN {isDisabled:'false', order:1}]->(InnovationDaySurveyVersionV2),
+		(Topic)-[:USED_IN {isDisabled:'false', order:2}]->(InnovationDaySurveyVersionV2),
+		(Swag)-[:USED_IN {isDisabled:'false', order:3}]->(InnovationDaySurveyVersionV2)
+
+
+
+CREATE 
+	(InnovationDaySurveyVersionV2)-[:CONSUMED_BY {createdOn:'2022-09-09'}]->(InnovationDay20220909),
+	(EventSurveyV1)-[:CONSUMED_BY {createdOn:'2022-09-09'}]->(XpiritTalk20220920)
+
+	  
